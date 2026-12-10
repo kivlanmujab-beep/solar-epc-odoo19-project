@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- 1. Peran Teknisi Lapangan (Site Engineer) -->
+        <record id="group_solar_site_engineer" model="res.groups">
+            <field name="name">Solar EPC: Teknisi Lapangan (Site Engineer)</field>
+            <field name="implied_ids" eval="[(4, ref('project.group_project_user')), (4, ref('hr_timesheet.group_hr_timesheet_user'))]"/>
+        </record>
+
+        <!-- 2. Peran Petugas Pengadaan & Gudang -->
+        <record id="group_solar_warehouse_staff" model="res.groups">
+            <field name="name">Solar EPC: Petugas Pengadaan &amp; Gudang</field>
+            <field name="implied_ids" eval="[(4, ref('stock.group_stock_user')), (4, ref('purchase.group_purchase_user')), (4, ref('project.group_project_user'))]"/>
+        </record>
+
+        <!-- 3. Peran Manajer Proyek (Project Manager) -->
+        <record id="group_solar_project_manager" model="res.groups">
+            <field name="name">Solar EPC: Manajer Proyek (Project Manager)</field>
+            <field name="implied_ids" eval="[
+                (4, ref('group_solar_site_engineer')),
+                (4, ref('project.group_project_manager')),
+                (4, ref('stock.group_stock_user'))
+            ]"/>
+        </record>
+
+        <!-- Record Rule: Teknisi tidak boleh menghapus tugas proyek -->
+        <record id="rule_site_engineer_no_unlink_task" model="ir.rule">
+            <field name="name">Teknisi Lapangan: Dilarang Menghapus Tugas Proyek</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="groups" eval="[(4, ref('group_solar_site_engineer'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

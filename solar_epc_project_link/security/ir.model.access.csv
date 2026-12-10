@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_solar_task_engineer,solar.project.task.engineer,project.model_project_task,group_solar_site_engineer,1,1,0,0
+access_solar_task_warehouse,solar.project.task.warehouse,project.model_project_task,group_solar_warehouse_staff,1,1,0,0
+access_solar_task_manager,solar.project.task.manager,project.model_project_task,group_solar_project_manager,1,1,1,1
+access_solar_picking_engineer,solar.stock.picking.engineer,stock.model_stock_picking,group_solar_site_engineer,1,0,0,0
+access_solar_picking_warehouse,solar.stock.picking.warehouse,stock.model_stock_picking,group_solar_warehouse_staff,1,1,1,0
+access_solar_material_line_user,solar.task.material.line.user,model_solar_task_material_line,project.group_project_user,1,1,1,0
+access_solar_material_line_manager,solar.task.material.line.manager,model_solar_task_material_line,group_solar_project_manager,1,1,1,1

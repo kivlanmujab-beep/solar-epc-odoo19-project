@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Inherit Form Tugas Proyek -->
+    <record id="view_task_form2_solar_epc_inherit" model="ir.ui.view">
+        <field name="name">project.task.form.solar.epc.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_request_approval"
+                        string="Ajukan Persetujuan Logistik"
+                        type="object"
+                        class="btn-primary"
+                        invisible="approval_state not in ('draft', 'rejected')"/>
+                <button name="action_approve_task"
+                        string="Setujui Tugas (Approve)"
+                        type="object"
+                        class="btn-success"
+                        groups="solar_epc_project_link.group_solar_project_manager"
+                        invisible="approval_state != 'waiting'"/>
+                <button name="action_reject_task"
+                        string="Tolak / Minta Revisi"
+                        type="object"
+                        class="btn-danger"
+                        groups="solar_epc_project_link.group_solar_project_manager"
+                        invisible="approval_state not in ('waiting', 'approved')"/>
+            </xpath>
+
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="requires_material_check"/>
+                <field name="material_readiness"
+                       widget="badge"
+                       decoration-success="material_readiness == 'ready'"
+                       decoration-warning="material_readiness == 'waiting'"
+                       decoration-muted="material_readiness == 'not_required'"/>
+                <field name="approval_state"
+                       widget="badge"
+                       decoration-info="approval_state == 'draft'"
+                       decoration-warning="approval_state == 'waiting'"
+                       decoration-success="approval_state == 'approved'"
+                       decoration-danger="approval_state == 'rejected'"/>
+                <field name="approved_by_id" invisible="not approved_by_id"/>
+                <field name="approved_date" invisible="not approved_date"/>
+                <field name="rejection_reason" invisible="approval_state != 'rejected'"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Kebutuhan Material &amp; Logistik" name="solar_logistics_tab">
+                    <group>
+                        <group string="Daftar Komponen Material yang Dibutuhkan">
+                            <field name="material_line_ids" nolabel="1" colspan="2">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="required_qty"/>
+                                    <field name="uom_id"/>
+                                    <field name="qty_available"/>
+                                    <field name="is_stock_sufficient" widget="boolean_toggle" readonly="1"/>
+                                </list>
+                            </field>
+                        </group>
+                        <group string="Dokumen Pergerakan Gudang (WH/IN &amp; WH/OUT)">
+                            <field name="picking_ids" nolabel="1" colspan="2">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="picking_type_id"/>
+                                    <field name="location_dest_id"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'done'"
+                                           decoration-info="state in ('assigned', 'confirmed')"/>
+                                </list>
+                            </field>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. Inherit Form Pergerakan Gudang (stock.picking) -->
+    <record id="view_picking_form_solar_epc_inherit" model="ir.ui.view">
+        <field name="name">stock.picking.form.solar.epc.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="solar_task_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
